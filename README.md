@@ -51,3 +51,9 @@ Also present: A2 (`blocked_downstream`), A3 (watermark/backfill), A4 (JSON contr
 - Single-user local demo; SQLite staging is rewritten per operation.
 - Rollback restores the previous snapshot and clears the batch registry; loads still dedupe by order_id.
 - Delivery events have no source data, so RUN-108 stays unexplained.
+
+## Evidence
+- [Demo recording](docs/demo.webm) (silent screen capture)
+- [Acceptance test results](docs/test_results.txt)
+- [Incident report](docs/incident_report.md) and [architecture](docs/architecture.md)
+- Screenshots: [dashboard](docs/screenshot_dashboard.png), [recovery](docs/screenshot_recovery.png), [audit](docs/screenshot_audit.png)

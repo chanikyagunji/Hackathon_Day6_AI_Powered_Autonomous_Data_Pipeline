@@ -102,7 +102,9 @@ def test_8_ai_proposal_rejected_and_approval_required(env):
     assert not s.execute("INC-01", "truncate_target", "tester", True)[0]
     assert not s.execute("INC-01", "restart_partial_load", "", False)[0]
     assert len(s.read()) == rows
-    assert s.audit().outcome.str.startswith("REJECTED").sum() == 2
+    run(s, "INC-01")      # forbidden actions stay forbidden after the incident is closed
+    assert "allow-list" in s.execute("INC-01", "truncate_target", "tester", True)[1]
+    assert s.audit().outcome.str.startswith("REJECTED").sum() == 3
 
 
 def test_raw_inputs_unchanged(env):

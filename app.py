@@ -32,8 +32,9 @@ with st.sidebar:
     st.caption("Raw files in data/ are read-only. Changes go to recovery_output/.")
 
 st.title("Pipeline incident console")
+notice = st.empty()  # always present, so the tabs below keep their place across reruns
 if "flash" in st.session_state:
-    st.info(st.session_state.pop("flash"))
+    notice.info(st.session_state.pop("flash"))
 
 
 def status(iid):
@@ -59,9 +60,9 @@ with tabs[0]:
     st.caption(f"Score = severity + records + value + pipeline criticality. {top['incident_id']} ranks first: {top['score_parts']}")
 
 with tabs[1]:
-    iid = st.selectbox("Incident", list(baseline), format_func=lambda k: f"{k} - {baseline[k]['title']} ({status(k)})")
+    iid = st.selectbox("Incident", list(baseline), format_func=lambda k: f"{k} - {baseline[k]['title']}", key="incident")
     inc = current.get(iid, baseline[iid])
-    st.subheader(f"{inc['severity']}: {inc['title']}")
+    st.subheader(f"{inc['severity']}: {inc['title']} ({status(iid)})")
     st.write(f"Rule `{inc['rule']}`: {SEVERITY_DOC[inc['rule']]}")
     left, right = st.columns(2)
     with left:

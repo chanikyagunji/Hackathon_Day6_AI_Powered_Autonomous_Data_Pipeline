@@ -110,10 +110,12 @@ class Staging:
         """A5: the only way to change staging. Returns (ok, message, scorecard)."""
         inc = next((i for i in self.incidents() if i["incident_id"] == incident_id), None)
         reason = None
-        if inc is None:
+        if action not in self.data["config"]["allowed_recovery_operations"]:
+            reason = "action is not on the allow-list"
+        elif inc is None:
             reason = "incident is not open"
-        elif action not in self.data["config"]["allowed_recovery_operations"] or action != inc["action"]:
-            reason = "action is not on the allow-list for this incident"
+        elif action != inc["action"]:
+            reason = "action does not match this incident"
         elif not (approver.strip() and confirmed):
             reason = "human approval (name and confirmation) is required"
         if reason:

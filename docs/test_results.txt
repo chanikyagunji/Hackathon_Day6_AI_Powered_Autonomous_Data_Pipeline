@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/hackathon_day6_ai_powered_autonomous_data_pipeline
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 10 items
+
+tests/test_acceptance.py::test_all_six_incidents_and_unknown PASSED      [ 10%]
+tests/test_acceptance.py::test_1_replay_twice_no_duplicates PASSED       [ 20%]
+tests/test_acceptance.py::test_2_partial_load_restart PASSED             [ 30%]
+tests/test_acceptance.py::test_3_schema_change_detected PASSED           [ 40%]
+tests/test_acceptance.py::test_4_exact_payment_variance PASSED           [ 50%]
+tests/test_acceptance.py::test_5_late_backfill PASSED                    [ 60%]
+tests/test_acceptance.py::test_6_before_after_and_rollback PASSED        [ 70%]
+tests/test_acceptance.py::test_7_ai_unavailable PASSED                   [ 80%]
+tests/test_acceptance.py::test_8_ai_proposal_rejected_and_approval_required PASSED [ 90%]
+tests/test_acceptance.py::test_raw_inputs_unchanged PASSED               [100%]
+
+============================== 10 passed in 3.76s ==============================
