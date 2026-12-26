@@ -1,0 +1,10 @@
+timestamp,run_id,stage,severity,error_code,message
+2026-12-26T01:13:40,RUN-101,load,ERROR,E_CONN_RESET,Target connection reset after committing 320 of 500 rows (autocommit chunks)
+2026-12-26T02:30:00,RUN-102,load,ERROR,E_TIMEOUT,Client timeout waiting for load acknowledgement; server commit state unknown
+2026-12-26T03:00:05,RUN-103,extract,WARN,W_RETRY,Retrying batch B-102 after timeout in RUN-102
+2026-12-26T03:05:50,RUN-103,load,INFO,,"Appended 60 rows from batch B-102 (insert mode, no merge key)"
+2026-12-26T04:04:30,RUN-104,reconcile,WARN,W_RECON,Order total and successful payment total differ
+2026-12-26T04:01:10,RUN-105,validate,ERROR,E_SCHEMA,Required column 'quantity' not found; unexpected column 'qty'
+2026-12-26T05:02:00,RUN-106,extract,WARN,W_WATERMARK,14 records have order_date earlier than watermark; filtered out
+2026-12-26T06:05:00,RUN-107,validate,WARN,W_DQ,Data quality failures detected; job configured to continue
+2026-12-26T07:02:59,RUN-108,extract,ERROR,E_UNKNOWN,Task exited with code 1

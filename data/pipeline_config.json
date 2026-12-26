@@ -1,0 +1,43 @@
+{
+  "sources": {
+    "orders": "orders_batch.csv",
+    "pos_orders": "orders_batch_pos_feed.csv",
+    "target": "target_orders.csv",
+    "payments": "payments_batch.csv"
+  },
+  "thresholds": {
+    "dq_max_failure_rate": 0.05,
+    "payment_tolerance": 0.01
+  },
+  "retry_limit": 2,
+  "watermarks": {
+    "orders_incremental": "2026-12-23"
+  },
+  "criticality": {
+    "orders_daily": 1.0,
+    "payments_reconciliation": 1.0,
+    "orders_replication": 0.8,
+    "orders_incremental": 0.6,
+    "orders_quality": 0.7,
+    "pos_ingestion": 0.7,
+    "delivery_events": 0.5
+  },
+  "schema_mappings": {
+    "pos_orders": {
+      "rename": {
+        "qty": "quantity"
+      },
+      "strip_prefix": {
+        "unit_price": "INR "
+      }
+    }
+  },
+  "allowed_recovery_operations": [
+    "restart_partial_load",
+    "deduplicate",
+    "apply_schema_mapping",
+    "backfill_late",
+    "quarantine_invalid",
+    "export_reconciliation"
+  ]
+}
